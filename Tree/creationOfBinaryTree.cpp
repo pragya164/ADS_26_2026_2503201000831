@@ -82,12 +82,12 @@ int internalCount(Node *p)
     if (p == NULL)
         return 0;
 
-    if (p->left == NULL && p->right == NULL)
-        return 0;   // leaf node
+    if (p->left != NULL && p->right != NULL)
+        return 1;   // internal node
 
-    return 1 + internalCount(p->left) + internalCount(p->right);
+    return internalCount(p->left) + internalCount(p->right);
 }
-
+// Count total nodes in binary tree
 int totalNodes(Node*p){
     
     if(p==NULL)
@@ -95,6 +95,43 @@ int totalNodes(Node*p){
 
     return 1 + totalNodes(p->left) + totalNodes(p->right);
 }
+
+// count no. of nodes having one child in binary tree
+int countOneChildNodes(Node *p)
+{
+    if (p == NULL)
+        return 0;
+        int count =0;
+
+    if ((p->left == NULL && p->right != NULL) || (p->left != NULL && p->right == NULL))
+    {
+        count++;
+    }
+    return count+countOneChildNodes(p->left) + countOneChildNodes(p->right);
+}
+
+//count no. of nodes having two children in binary tree
+int countTwoChildNodes(Node *p)
+{
+    if (p == NULL)
+        return 0;
+        int count =0;
+
+    if (p->left != NULL && p->right != NULL)
+    {
+        count++;
+    }
+    return count+countTwoChildNodes(p->left) + countTwoChildNodes(p->right);
+}
+
+int height(Node *p)
+{
+    if (p == NULL)
+        return 0;
+
+    return 1 + max(height(p->left), height(p->right));
+}
+
 
 int main()
 {
@@ -116,6 +153,12 @@ int main()
 
     cout << "\nTotal Nodes = "
          << totalNodes(root);
+    cout << "\nNodes with One Child = "
+         << countOneChildNodes(root);
+    cout << "\nNodes with Two Children = "
+         << countTwoChildNodes(root);
+    cout << "\nHeight of Tree = "
+         << height(root);
     return 0;
 }
 
