@@ -1,80 +1,79 @@
+
 #include <iostream>
 using namespace std;
 
-struct Node
-{
-    char data;
-    Node *left;
-    Node *right;
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
 
-    Node(char value)
-    {
-        data = value;
+    Node(int val) {
+        data = val;
         left = NULL;
         right = NULL;
     }
 };
 
-// Preorder Traversal
-void preorder(Node *root)
-{
-    if (root != NULL)
-    {
-        cout << root->data << " ";
-        preorder(root->left);
-        preorder(root->right);
-    }
+// Create Binary Tree
+Node* createTree() {
+    int val;
+    cout << "Enter value (-1 for NULL): ";
+    cin >> val;
+
+    if (val == -1)
+        return NULL;
+
+    Node* root = new Node(val);
+
+    cout << "Enter left child of " << val << endl;
+    root->left = createTree();
+
+    cout << "Enter right child of " << val << endl;
+    root->right = createTree();
+
+    return root;
 }
 
-// Inorder Traversal
-void inorder(Node *root)
-{
-    if (root != NULL)
-    {
-        inorder(root->left);
-        cout << root->data << " ";
-        inorder(root->right);
-    }
+// Inorder
+void inorder(Node* root) {
+    if (root == NULL)
+        return;
+
+    inorder(root->left);
+    cout << root->data << " ";
+    inorder(root->right);
 }
 
-// Postorder Traversal
-void postorder(Node *root)
-{
-    if (root != NULL)
-    {
-        postorder(root->left);
-        postorder(root->right);
-        cout << root->data << " ";
-    }
+// Preorder
+void preorder(Node* root) {
+    if (root == NULL)
+        return;
+
+    cout << root->data << " ";
+    preorder(root->left);
+    preorder(root->right);
 }
 
-int main()
-{
-    // Creating Tree
-    //        A
-    //      /   \
-    //     B     C
-    //    / \   / \
-    //   D   E F   G
+// Postorder
+void postorder(Node* root) {
+    if (root == NULL)
+        return;
 
-    Node *root = new Node('A');
+    postorder(root->left);
+    postorder(root->right);
+    cout << root->data << " ";
+}
 
-    root->left = new Node('B');
-    root->right = new Node('C');
+int main() {
+    Node* root = createTree();
 
-    root->left->left = new Node('D');
-    root->left->right = new Node('E');
-
-    root->right->left = new Node('F');
-    root->right->right = new Node('G');
-
-    cout << "Preorder Traversal: ";
-    preorder(root);
-
-    cout << "\nInorder Traversal: ";
+    cout << "\nInorder: ";
     inorder(root);
 
-    cout << "\nPostorder Traversal: ";
+    cout << "\nPreorder: ";
+    preorder(root);
+
+    cout << "\nPostorder: ";
     postorder(root);
 
     return 0;

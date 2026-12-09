@@ -1,7 +1,10 @@
-#include<iostream>
-#include<queue>
+
+#include <iostream>
+#include <queue>
 using namespace std;
-int main() {
+
+int main()
+{
     queue<int> q;
 
     q.push(10);
@@ -10,18 +13,21 @@ int main() {
     q.push(40);
     q.push(50);
 
-    q.pop();
-    q.pop();
-    q.pop();
-    q.pop();
+    q.pop();  // Removes 10
+    q.pop();  // Removes 20
+    q.pop();  // Removes 30
+    q.pop();  // Removes 40
 
     q.push(60);
     q.push(70);
-    cout<<"queue elements: ";
-    while(!q.empty()){
-        cout<<q.front()<<" ";
+
+    cout << "Queue elements: ";
+
+    while (!q.empty())
+    {
+        cout << q.front() << " ";
         q.pop();
     }
 
-
+    return 0;
 }

@@ -1,4 +1,6 @@
 #include <iostream>
+#include <algorithm>
+#include <queue>
 using namespace std;
 
 struct Node
@@ -76,63 +78,96 @@ int leafCount(Node *p)
     return leafCount(p->left) + leafCount(p->right);
 }
 
-//internal node count
+// Count Internal Nodes
 int internalCount(Node *p)
 {
     if (p == NULL)
         return 0;
 
-    if (p->left != NULL && p->right != NULL)
-        return 1;   // internal node
+    if (p->left != NULL || p->right != NULL)
+        return 1 + internalCount(p->left) + internalCount(p->right);
 
-    return internalCount(p->left) + internalCount(p->right);
+    return 0;
 }
-// Count total nodes in binary tree
-int totalNodes(Node*p){
-    
-    if(p==NULL)
+
+// Count Total Nodes
+int totalNodes(Node *p)
+{
+    if (p == NULL)
         return 0;
 
     return 1 + totalNodes(p->left) + totalNodes(p->right);
 }
 
-// count no. of nodes having one child in binary tree
+// Count Nodes Having One Child
 int countOneChildNodes(Node *p)
 {
     if (p == NULL)
         return 0;
-        int count =0;
 
-    if ((p->left == NULL && p->right != NULL) || (p->left != NULL && p->right == NULL))
+    int count = 0;
+
+    if ((p->left == NULL && p->right != NULL) ||
+        (p->left != NULL && p->right == NULL))
     {
         count++;
     }
-    return count+countOneChildNodes(p->left) + countOneChildNodes(p->right);
+
+    return count + countOneChildNodes(p->left)
+                 + countOneChildNodes(p->right);
 }
 
-//count no. of nodes having two children in binary tree
+// Count Nodes Having Two Children
 int countTwoChildNodes(Node *p)
 {
     if (p == NULL)
         return 0;
-        int count =0;
+
+    int count = 0;
 
     if (p->left != NULL && p->right != NULL)
     {
         count++;
     }
-    return count+countTwoChildNodes(p->left) + countTwoChildNodes(p->right);
+
+    return count + countTwoChildNodes(p->left)
+                 + countTwoChildNodes(p->right);
 }
 
+// Height of Binary Tree
 int height(Node *p)
 {
     if (p == NULL)
-        return 0;
+        return -1;
 
     return 1 + max(height(p->left), height(p->right));
 }
 
+// Level Order Traversal
+void levelOrder(Node *p)
+{
+    if (p == NULL)
+        return;
 
+    queue<Node*> q;
+    q.push(p);
+
+    while (!q.empty())
+    {
+        Node *temp = q.front();
+        q.pop();
+
+        cout << temp->data << " ";
+
+        if (temp->left != NULL)
+            q.push(temp->left);
+
+        if (temp->right != NULL)
+            q.push(temp->right);
+    }
+}
+
+// Main Function
 int main()
 {
     Node *root = create();
@@ -146,20 +181,26 @@ int main()
     cout << "\nPostorder Traversal: ";
     postorder(root);
 
+    cout << "\nLevel Order Traversal: ";
+    levelOrder(root);
+
     cout << "\n\nTotal Leaf Nodes = "
          << leafCount(root);
-    cout << "\nTotal Internal Nodes = " 
-    << internalCount(root);
+
+    cout << "\nTotal Internal Nodes = "
+         << internalCount(root);
 
     cout << "\nTotal Nodes = "
          << totalNodes(root);
+
     cout << "\nNodes with One Child = "
          << countOneChildNodes(root);
+
     cout << "\nNodes with Two Children = "
          << countTwoChildNodes(root);
+
     cout << "\nHeight of Tree = "
          << height(root);
+
     return 0;
 }
-
-
